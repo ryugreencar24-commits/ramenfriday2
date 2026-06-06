@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>RAMEN FRIDAY ｜ 金曜日しか会えないラーメンがある。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#111111;
+  --ink:#1a1a1a;
+  --gray:#6b6b6b;
+  --light:#9a9a9a;
+  --line:#e6e3df;
+  --bg:#fbfaf8;
+  --white:#ffffff;
+  --red:#7a1420;
+  --red-bright:#9c1c2b;
+  --gold:#b89968;
+  --serif:'Shippori Mincho',serif;
+  --display:'Cormorant Garamond',serif;
+  --sans:'Zen Kaku Gothic New',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.9;
+  font-weight:300;
+  letter-spacing:.04em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;width:100%;height:auto;}
+.wrap{max-width:520px;margin:0 auto;background:var(--bg);position:relative;overflow:hidden;}
+
+/* placeholder image styling */
+.ph{
+  background:linear-gradient(135deg,#2a2522 0%,#3a3330 50%,#221d1a 100%);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.28);font-family:var(--display);
+  font-size:13px;letter-spacing:.3em;text-transform:uppercase;
+}
+.ph::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 30% 20%,rgba(255,255,255,.06),transparent 45%),
+    repeating-linear-gradient(115deg,transparent,transparent 14px,rgba(255,255,255,.015) 14px,rgba(255,255,255,.015) 28px);
+}
+.ph.light{background:linear-gradient(135deg,#efece7,#e0dcd5);color:rgba(0,0,0,.22);}
+
+/* reveal animation */
+.rev{opacity:0;transform:translateY(34px);transition:opacity 1.2s cubic-bezier(.16,.7,.3,1),transform 1.2s cubic-bezier(.16,.7,.3,1);}
+.rev.in{opacity:1;transform:none;}
+.d1{transition-delay:.12s;}.d2{transition-delay:.24s;}.d3{transition-delay:.36s;}.d4{transition-delay:.48s;}
+
+/* ===== HERO ===== */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#161210;}
+.hero .ph{position:absolute;inset:0;height:100%;font-size:0;}
+.hero .ph::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,.45) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.5) 78%,rgba(0,0,0,.82) 100%);
+  z-index:2;
+}
+.hero-inner{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;
+  justify-content:space-between;padding:38px 30px 46px;color:#fff;}
+.hero-top{display:flex;justify-content:center;}
+.brand{font-family:var(--display);font-size:19px;letter-spacing:.42em;font-weight:500;
+  text-transform:uppercase;padding-left:.42em;opacity:0;animation:fadeDown 1.4s .3s forwards;}
+.hero-mid{text-align:center;margin-top:auto;margin-bottom:auto;}
+.hero-kicker{font-family:var(--serif);font-size:11px;letter-spacing:.55em;color:var(--gold);
+  padding-left:.55em;margin-bottom:30px;opacity:0;animation:fadeUp 1.3s .7s forwards;}
+.hero-h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,8.6vw,42px);
+  line-height:1.5;letter-spacing:.02em;text-shadow:0 2px 30px rgba(0,0,0,.5);}
+.hero-h1 span{display:block;overflow:hidden;}
+.hero-h1 span b{display:block;font-weight:600;opacity:0;transform:translateY(112%);
+  animation:lineUp 1.2s cubic-bezier(.16,.8,.3,1) forwards;}
+.hero-h1 span:nth-child(1) b{animation-delay:1s;}
+.hero-h1 span:nth-child(2) b{animation-delay:1.18s;}
+.hero-accent{color:var(--gold);}
+.hero-sub{font-size:13.5px;font-weight:300;letter-spacing:.14em;margin-top:30px;
+  color:rgba(255,255,255,.82);line-height:2;opacity:0;animation:fadeUp 1.3s 1.7s forwards;}
+.hero-bot{opacity:0;animation:fadeUp 1.3s 2s forwards;}
+.cta-main{display:block;width:100%;text-align:center;background:var(--red);color:#fff;
+  font-family:var(--serif);font-size:15px;letter-spacing:.32em;padding:21px;border:none;
+  text-decoration:none;font-weight:500;box-shadow:0 14px 40px -12px rgba(122,20,32,.7);
+  transition:background .4s,transform .4s;padding-left:.32em;}
+.cta-main:active{transform:scale(.98);background:var(--red-bright);}
+.scroll-hint{text-align:center;margin-top:26px;font-family:var(--display);font-size:11px;
+  letter-spacing:.4em;color:rgba(255,255,255,.6);text-transform:uppercase;}
+.scroll-line{width:1px;height:34px;background:rgba(255,255,255,.4);margin:14px auto 0;position:relative;overflow:hidden;}
+.scroll-line::after{content:"";position:absolute;top:-34px;left:0;width:100%;height:34px;
+  background:var(--gold);animation:scrollDot 2.4s infinite;}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:none;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+@keyframes lineUp{to{opacity:1;transform:none;}}
+@keyframes scrollDot{0%{top:-34px;}60%,100%{top:34px;}}
+
+/* ===== SECTION FRAME ===== */
+section{padding:104px 30px;position:relative;}
+.eyebrow{font-family:var(--serif);font-size:11px;letter-spacing:.42em;color:var(--red);
+  text-align:center;margin-bottom:18px;padding-left:.42em;}
+.sec-title{font-family:var(--display);font-size:40px;font-weight:500;text-align:center;
+  letter-spacing:.04em;line-height:1.1;color:var(--black);}
+.sec-jp{font-family:var(--serif);font-size:14px;letter-spacing:.3em;text-align:center;
+  color:var(--gray);margin-top:14px;padding-left:.3em;}
+.divider{width:38px;height:1px;background:var(--gold);margin:28px auto 0;}
+
+/* ===== STORY ===== */
+.story{background:var(--white);}
+.story-img{aspect-ratio:4/5;margin:52px 0 44px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);}
+.story-body p{font-size:15px;line-height:2.3;color:#3a3633;font-weight:300;margin-bottom:26px;letter-spacing:.05em;}
+.story-body p .lead{font-family:var(--serif);font-size:20px;color:var(--black);font-weight:500;line-height:2;}
+.pull{font-family:var(--serif);font-size:21px;line-height:1.9;color:var(--red);text-align:center;
+  font-weight:500;margin:48px 0;padding:0 6px;letter-spacing:.04em;}
+.sig{text-align:right;margin-top:36px;}
+.sig .name{font-family:var(--serif);font-size:15px;letter-spacing:.16em;color:var(--black);}
+.sig .role{font-size:11px;letter-spacing:.2em;color:var(--light);margin-top:6px;}
+
+/* ===== SPECIAL ===== */
+.special{background:var(--ink);color:#fff;padding-top:108px;padding-bottom:108px;}
+.special .eyebrow{color:var(--gold);}
+.special .sec-title{color:#fff;}
+.special .sec-jp{color:rgba(255,255,255,.55);}
+.special .divider{background:var(--gold);}
+.feat{margin-top:64px;}
+.feat-item{padding:40px 0;border-top:1px solid rgba(255,255,255,.12);}
+.feat-item:last-child{border-bottom:1px solid rgba(255,255,255,.12);}
+.feat-no{font-family:var(--display);font-size:13px;letter-spacing:.3em;color:var(--gold);margin-bottom:16px;}
+.feat-h{font-family:var(--serif);font-size:23px;font-weight:500;line-height:1.6;margin-bottom:16px;letter-spacing:.04em;}
+.feat-p{font-size:13.5px;line-height:2.2;color:rgba(255,255,255,.62);font-weight:300;letter-spacing:.05em;}
+.friday-banner{margin-top:64px;text-align:center;}
+.friday-banner .big{font-family:var(--display);font-size:clamp(46px,16vw,78px);font-weight:500;
+  line-height:1;letter-spacing:.04em;color:#fff;}
+.friday-banner .big em{font-style:italic;color:var(--gold);}
+.friday-banner .small{font-family:var(--serif);font-size:13px;letter-spacing:.4em;
+  color:rgba(255,255,255,.5);margin-top:20px;padding-left:.4em;}
+
+/* ===== MENU ===== */
+.menu{background:var(--bg);}
+.menu-list{margin-top:60px;display:flex;flex-direction:column;gap:64px;}
+.menu-card{}
+.menu-card .pic{aspect-ratio:1/1;box-shadow:0 26px 50px -28px rgba(0,0,0,.4);position:relative;}
+.menu-tag{position:absolute;top:18px;left:18px;z-index:3;background:var(--red);color:#fff;
+  font-family:var(--serif);font-size:10px;letter-spacing:.24em;padding:7px 14px;padding-left:.24em;}
+.menu-meta{margin-top:26px;display:flex;justify-content:space-between;align-items:baseline;}
+.menu-name{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--black);letter-spacing:.04em;}
+.menu-en{font-family:var(--display);font-size:12px;letter-spacing:.2em;color:var(--light);
+  text-transform:uppercase;margin-top:6px;}
+.menu-price{font-family:var(--display);font-size:24px;color:var(--red);font-weight:500;white-space:nowrap;}
+.menu-desc{font-size:13.5px;line-height:2.1;color:var(--gray);margin-top:16px;font-weight:300;}
+.weekly{margin-top:60px;background:var(--white);border:1px solid var(--line);padding:40px 30px;text-align:center;}
+.weekly .lbl{font-family:var(--serif);font-size:11px;letter-spacing:.4em;color:var(--red);padding-left:.4em;}
+.weekly .t{font-family:var(--serif);font-size:19px;font-weight:500;margin:16px 0 12px;color:var(--black);}
+.weekly .d{font-size:13px;color:var(--gray);font-weight:300;line-height:2;}
+
+/* ===== NUMBERS ===== */
+.numbers{background:var(--red);color:#fff;padding:96px 30px;}
+.numbers .eyebrow{color:rgba(255,255,255,.7);}
+.numbers .sec-title{color:#fff;}
+.numbers .divider{background:rgba(255,255,255,.5);}
+.num-grid{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px 24px;}
+.num-item{text-align:center;}
+.num-val{font-family:var(--display);font-size:54px;font-weight:500;line-height:1;letter-spacing:.02em;}
+.num-val small{font-size:24px;}
+.num-lbl{font-family:var(--serif);font-size:12px;letter-spacing:.16em;color:rgba(255,255,255,.78);margin-top:14px;}
+
+/* ===== VOICES ===== */
+.voices{background:var(--white);}
+.v-list{margin-top:56px;display:flex;flex-direction:column;gap:34px;}
+.v-card{background:var(--bg);border:1px solid var(--line);padding:34px 28px;position:relative;}
+.v-card .q{font-family:var(--serif);font-size:46px;color:var(--gold);line-height:.6;height:24px;}
+.v-card p{font-family:var(--serif);font-size:15.5px;line-height:2.1;color:#3a3633;font-weight:400;letter-spacing:.04em;}
+.v-card .who{margin-top:22px;font-size:11px;letter-spacing:.16em;color:var(--light);}
+.v-card .who b{color:var(--red);font-weight:500;}
+.insta-strip{margin-top:50px;}
+.insta-head{text-align:center;font-family:var(--display);font-size:13px;letter-spacing:.3em;
+  color:var(--gray);text-transform:uppercase;margin-bottom:22px;}
+.insta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.insta-grid .ph{aspect-ratio:1/1;font-size:0;}
+
+/* ===== GALLERY ===== */
+.gallery{background:var(--ink);padding-bottom:108px;}
+.gallery .eyebrow{color:var(--gold);}
+.gallery .sec-title{color:#fff;}
+.gallery .divider{background:var(--gold);}
+.g-grid{margin-top:54px;display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.g-grid .ph{aspect-ratio:1/1;font-size:0;}
+.g-grid .tall{grid-row:span 2;aspect-ratio:auto;}
+.g-grid .wide{grid-column:span 2;aspect-ratio:16/9;}
+
+/* ===== FAQ ===== */
+.faq{background:var(--bg);}
+.faq-list{margin-top:54px;border-top:1px solid var(--line);}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{width:100%;background:none;border:none;text-align:left;font-family:var(--serif);
+  font-size:15.5px;color:var(--black);padding:26px 40px 26px 0;cursor:pointer;position:relative;
+  letter-spacing:.04em;line-height:1.7;font-weight:500;}
+.faq-q::after{content:"+";position:absolute;right:4px;top:26px;font-family:var(--display);
+  font-size:24px;color:var(--red);transition:transform .4s;font-weight:400;}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1);}
+.faq-a p{font-size:13.5px;line-height:2.1;color:var(--gray);font-weight:300;padding:0 0 28px;letter-spacing:.04em;}
+
+/* ===== ACCESS ===== */
+.access{background:var(--white);}
+.acc-map{aspect-ratio:4/3;margin:52px 0 40px;border:1px solid var(--line);}
+.acc-rows{display:flex;flex-direction:column;gap:0;}
+.acc-row{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--line);}
+.acc-row:first-child{border-top:1px solid var(--line);}
+.acc-k{font-family:var(--serif);font-size:12px;letter-spacing:.22em;color:var(--red);width:84px;flex-shrink:0;padding-top:3px;}
+.acc-v{font-size:14px;line-height:1.9;color:var(--ink);font-weight:300;letter-spacing:.04em;}
+.acc-v .em{color:var(--black);font-weight:500;}
+
+/* ===== FINAL CTA ===== */
+.final{background:var(--ink);color:#fff;padding:120px 30px 100px;text-align:center;position:relative;overflow:hidden;}
+.final::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(122,20,32,.4),transparent 60%);}
+.final-inner{position:relative;z-index:2;}
+.final-kicker{font-family:var(--serif);font-size:11px;letter-spacing:.5em;color:var(--gold);
+  margin-bottom:30px;padding-left:.5em;}
+.final-h{font-family:var(--serif);font-size:clamp(24px,7vw,32px);font-weight:500;line-height:1.9;
+  letter-spacing:.04em;}
+.final-h .gold{color:var(--gold);}
+.final-sub{font-size:13.5px;color:rgba(255,255,255,.6);margin-top:30px;font-weight:300;letter-spacing:.1em;line-height:2;}
+.final-btns{margin-top:50px;display:flex;flex-direction:column;gap:16px;}
+.btn-line{display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:var(--serif);font-size:14px;letter-spacing:.2em;padding:20px;text-decoration:none;
+  transition:all .4s;padding-left:.2em;}
+.btn-insta{background:#fff;color:var(--ink);}
+.btn-insta:active{transform:scale(.98);}
+.btn-map{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);}
+.btn-map:active{background:rgba(255,255,255,.08);}
+.btn-line svg{width:18px;height:18px;}
+
+/* ===== FOOTER ===== */
+footer{background:var(--black);color:rgba(255,255,255,.5);padding:50px 30px 60px;text-align:center;}
+.f-brand{font-family:var(--display);font-size:20px;letter-spacing:.4em;color:#fff;padding-left:.4em;font-weight:500;}
+.f-tag{font-family:var(--serif);font-size:11px;letter-spacing:.2em;margin-top:16px;color:rgba(255,255,255,.4);}
+.f-copy{font-size:10px;letter-spacing:.16em;margin-top:34px;color:rgba(255,255,255,.3);}
+
+/* sticky CTA */
+.sticky{position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(110%);
+  width:100%;max-width:520px;z-index:90;padding:14px 18px;
+  background:rgba(17,17,17,.92);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.08);transition:transform .5s cubic-bezier(.16,.8,.3,1);}
+.sticky.show{transform:translateX(-50%) translateY(0);}
+.sticky a{display:block;text-align:center;background:var(--red);color:#fff;font-family:var(--serif);
+  font-size:14px;letter-spacing:.24em;padding:15px;text-decoration:none;padding-left:.24em;font-weight:500;}
+.sticky a:active{background:var(--red-bright);}
+
+@media(min-width:521px){body{background:#1a1a1a;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top" style="padding:0;">
+    <div class="ph">RAMEN PHOTO</div>
+    <div class="hero-inner">
+      <div class="hero-top"><div class="brand">Ramen Friday</div></div>
+      <div class="hero-mid">
+        <div class="hero-kicker">EVERY FRIDAY ONLY</div>
+        <h1 class="hero-h1">
+          <span><b>金曜日しか</b></span>
+          <span><b>会えない<span class="hero-accent">ラーメン</span>がある。</b></span>
+        </h1>
+        <p class="hero-sub">学生店主が本気で作る、<br>週1日だけの挑戦。</p>
+      </div>
+      <div class="hero-bot">
+        <a href="#access" class="cta-main">営業日を見る</a>
+        <div class="scroll-hint">SCROLL<div class="scroll-line"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STORY ===== -->
+  <section class="story" id="story">
+    <div class="rev"><div class="eyebrow">STORY</div></div>
+    <div class="rev d1"><h2 class="sec-title">A Student's<br>Challenge</h2></div>
+    <div class="rev d1"><p class="sec-jp">なぜ、学生がラーメン屋を。</p></div>
+    <div class="rev d1"><div class="divider"></div></div>
+
+    <div class="rev d2"><div class="story-img ph">PORTRAIT / STUDENT OWNER</div></div>
+
+    <div class="story-body">
+      <div class="rev"><p><span class="lead">「自分の本気を、一杯に込めたい。」</span></p></div>
+      <div class="rev d1"><p>東京理科大学に通う、ひとりの学生。授業もある。研究もある。それでも、どうしても挑戦してみたかった。誰かに用意された道ではなく、自分の手でゼロから何かをつくる経験を。</p></div>
+      <div class="rev d2"><p>選んだのはラーメンでした。スープを煮込み、麺と向き合い、何度も失敗し、捨てた寸胴は数知れず。それでも「もう一杯だけ」と火をつづけた夜が、今の一杯をつくっています。</p></div>
+      <div class="rev"><p class="pull">失敗の数だけ、<br>濃くなったスープがある。</p></div>
+      <div class="rev d1"><p>千葉県我孫子市「麺屋勝天」さんの厨房を、毎週金曜日だけお借りして。学生だからこそできる、後先を恐れない挑戦を、一杯のラーメンに変えて出しています。</p></div>
+      <div class="rev d2"><div class="sig"><div class="name">RAMEN FRIDAY 店主</div><div class="role">Tokyo University of Science / Student</div></div></div>
+    </div>
+  </section>
+
+  <!-- ===== SPECIAL ===== -->
+  <section class="special" id="special">
+    <div class="rev"><div class="eyebrow">WHY FRIDAY</div></div>
+    <div class="rev d1"><h2 class="sec-title">Once a Week</h2></div>
+    <div class="rev d1"><p class="sec-jp">週に一度だけ、本気を。</p></div>
+    <div class="rev d1"><div class="divider"></div></div>
+
+    <div class="feat">
+      <div class="rev feat-item">
+        <div class="feat-no">01 — 限られた一日</div>
+        <div class="feat-h">なぜ、週1日なのか。</div>
+        <p class="feat-p">学業と両立しながら、妥協せず一杯に全力を注ぐため。営業はあえて金曜だけ。すべての準備とこだわりを、この一日に凝縮しています。</p>
+      </div>
+      <div class="rev feat-item">
+        <div class="feat-no">02 — 一期一会</div>
+        <div class="feat-h">なぜ、限定営業なのか。</div>
+        <p class="feat-p">週替わりの限定メニュー、数量限定の特製スープ。今日のこの一杯は、来週にはもう味わえないかもしれない。だから、いま食べてほしい。</p>
+      </div>
+      <div class="rev feat-item">
+        <div class="feat-no">03 — ここだけの場所</div>
+        <div class="feat-h">なぜ、ここでしか食べられないのか。</div>
+        <p class="feat-p">名店「麺屋勝天」を間借りした、週1日だけのラーメン店。固定の店舗を持たないからこそ生まれる、特別な一杯と空気がここにあります。</p>
+      </div>
+    </div>
+
+    <div class="rev d1 friday-banner">
+      <div class="big"><em>FRI</em>day.</div>
+      <div class="small">金曜日しか、会えない。</div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section class="menu" id="menu">
+    <div class="rev"><div class="eyebrow">MENU</div></div>
+    <div class="rev d1"><h2 class="sec-title">The Bowls</h2></div>
+    <div class="rev d1"><p class="sec-jp">金曜日の、本気の一杯。</p></div>
+    <div class="rev d1"><div class="divider"></div></div>
+
+    <div class="menu-list">
+      <div class="rev menu-card">
+        <div class="pic ph"><span class="menu-tag">SIGNATURE</span>RAMEN</div>
+        <div class="menu-meta">
+          <div><div class="menu-name">濃厚豚骨ラーメン</div><div class="menu-en">Rich Tonkotsu Ramen</div></div>
+          <div class="menu-price">¥980</div>
+        </div>
+        <p class="menu-desc">長時間炊き上げた、とろりと濃厚な豚骨スープ。骨の髄まで旨味を引き出した一杯は、最後の一滴まで飲み干したくなる深いコク。</p>
+      </div>
+
+      <div class="rev menu-card">
+        <div class="pic ph"><span class="menu-tag">POPULAR</span>TSUKEMEN</div>
+        <div class="menu-meta">
+          <div><div class="menu-name">濃厚豚骨つけ麺</div><div class="menu-en">Rich Tonkotsu Tsukemen</div></div>
+          <div class="menu-price">¥1,080</div>
+        </div>
+        <p class="menu-desc">もっちりとした太麺に、これでもかと濃縮した豚骨つけ汁。麺をくぐらせるたびに広がる旨味。締めのスープ割りまで、余韻を逃さない。</p>
+      </div>
+
+      <div class="rev menu-card">
+        <div class="pic ph"><span class="menu-tag">LIMITED</span>WEEKLY</div>
+        <div class="menu-meta">
+          <div><div class="menu-name">週替わり限定メニュー</div><div class="menu-en">This Week Only</div></div>
+          <div class="menu-price">ASK</div>
+        </div>
+        <p class="menu-desc">店主の挑戦は、毎週つづく。今週だけの限定の一杯は、来店してからのお楽しみ。何が出るかは、金曜日に会いに来てください。</p>
+      </div>
+    </div>
+
+    <div class="rev d1 weekly">
+      <div class="lbl">THIS WEEK</div>
+      <div class="t">今週の限定は<br>Instagramで発表</div>
+      <div class="d">毎週の限定メニュー・営業情報は<br>公式Instagramでお知らせしています。</div>
+    </div>
+  </section>
+
+  <!-- ===== NUMBERS ===== -->
+  <section class="numbers" id="numbers">
+    <div class="rev"><div class="eyebrow">BY THE NUMBERS</div></div>
+    <div class="rev d1"><h2 class="sec-title">Our Journey</h2></div>
+    <div class="rev d1"><div class="divider"></div></div>
+
+    <div class="num-grid">
+      <div class="rev num-item"><div class="num-val" data-count="3200"><small>+</small></div><div class="num-lbl">累計来店人数</div></div>
+      <div class="rev d1 num-item"><div class="num-val" data-count="48"></div><div class="num-lbl">営業回数</div></div>
+      <div class="rev d2 num-item"><div class="num-val" data-count="5800"><small>+</small></div><div class="num-lbl">Instagramフォロワー</div></div>
+      <div class="rev d3 num-item"><div class="num-val" data-count="1"><small>day / week</small></div><div class="num-lbl">営業日</div></div>
+    </div>
+  </section>
+
+  <!-- ===== VOICES ===== -->
+  <section class="voices" id="voices">
+    <div class="rev"><div class="eyebrow">VOICES</div></div>
+    <div class="rev d1"><h2 class="sec-title">Loved by Many</h2></div>
+    <div class="rev d1"><p class="sec-jp">お客様の声。</p></div>
+    <div class="rev d1"><div class="divider"></div></div>
+
+    <div class="v-list">
+      <div class="rev v-card">
+        <div class="q">"</div>
+        <p>「学生がここまで作るなんて。スープの濃さに本気を感じました。毎週金曜が楽しみになっています。」</p>
+        <div class="who"><b>30代・男性</b> ／ 常連のお客様</div>
+      </div>
+      <div class="rev d1 v-card">
+        <div class="q">"</div>
+        <p>「ただ美味しいだけじゃなくて、一杯に物語がある。応援したくなるお店です。」</p>
+        <div class="who"><b>20代・女性</b> ／ SNSで知って来店</div>
+      </div>
+      <div class="rev d2 v-card">
+        <div class="q">"</div>
+        <p>「週1日限定という特別感がたまらない。気づけば毎週通ってます。次の限定が待ちきれない。」</p>
+        <div class="who"><b>40代・男性</b> ／ 地元のお客様</div>
+      </div>
+    </div>
+
+    <div class="rev d1 insta-strip">
+      <div class="insta-head">@ramen_friday</div>
+      <div class="insta-grid">
+        <div class="ph">IG</div><div class="ph">IG</div><div class="ph">IG</div>
+        <div class="ph">IG</div><div class="ph">IG</div><div class="ph">IG</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="gallery" id="gallery">
+    <div class="rev"><div class="eyebrow">GALLERY</div></div>
+    <div class="rev d1"><h2 class="sec-title">Friday Scenes</h2></div>
+    <div class="rev d1"><div class="divider"></div></div>
+
+    <div class="g-grid">
+      <div class="rev ph wide">SHOP FRONT</div>
+      <div class="rev ph tall">COOKING</div>
+      <div class="rev d1 ph">BOWL</div>
+      <div class="rev d1 ph">GUESTS</div>
+      <div class="rev d2 ph">RAMEN</div>
+      <div class="rev d2 ph wide">COUNTER</div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq">
+    <div class="rev"><div class="eyebrow">FAQ</div></div>
+    <div class="rev d1"><h2 class="sec-title">Questions</h2></div>
+    <div class="rev d1"><p class="sec-jp">よくあるご質問。</p></div>
+    <div class="rev d1"><div class="divider"></div></div>
+
+    <div class="rev d1 faq-list">
+      <div class="faq-item">
+        <button class="faq-q">営業日はいつですか？</button>
+        <div class="faq-a"><p>毎週金曜日のみの営業です。祝日や臨時休業の場合もあるため、最新の営業情報は公式Instagramをご確認ください。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">予約はできますか？</button>
+        <div class="faq-a"><p>基本的に並び順でのご案内となります。数量限定メニューは売り切れ次第終了となりますので、お早めのご来店をおすすめします。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">場所はどこですか？</button>
+        <div class="faq-a"><p>千葉県我孫子市の「麺屋勝天」さんの店舗を間借りして営業しています。詳しい住所はアクセス欄をご覧ください。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">支払い方法は？</button>
+        <div class="faq-a"><p>現金のほか、各種キャッシュレス決済に対応しています。詳細は店頭・Instagramにてご案内しています。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">限定メニューは毎週変わりますか？</button>
+        <div class="faq-a"><p>はい。店主の挑戦として、週替わりの限定メニューをご用意しています。今週の内容は公式Instagramで発表します。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACCESS ===== -->
+  <section class="access" id="access">
+    <div class="rev"><div class="eyebrow">ACCESS</div></div>
+    <div class="rev d1"><h2 class="sec-title">Find Us</h2></div>
+    <div class="rev d1"><p class="sec-jp">金曜日、ここで待っています。</p></div>
+    <div class="rev d1"><div class="divider"></div></div>
+
+    <div class="rev d2"><div class="acc-map ph light">GOOGLE MAP</div></div>
+
+    <div class="rev acc-rows">
+      <div class="acc-row"><div class="acc-k">営業日</div><div class="acc-v"><span class="em">毎週金曜日</span>のみ</div></div>
+      <div class="acc-row"><div class="acc-k">営業時間</div><div class="acc-v"><span class="em">11:30 – 売り切れ次第終了</span></div></div>
+      <div class="acc-row"><div class="acc-k">住所</div><div class="acc-v">千葉県我孫子市<br>「麺屋勝天」店内（間借り営業）</div></div>
+      <div class="acc-row"><div class="acc-k">駐車場</div><div class="acc-v">あり（店舗共用）</div></div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="final" id="contact">
+    <div class="final-inner">
+      <div class="rev final-kicker">SEE YOU ON FRIDAY</div>
+      <div class="rev d1"><h2 class="final-h">次の<span class="gold">金曜日</span>、<br>あなたのご来店を<br>お待ちしています。</h2></div>
+      <div class="rev d2"><p class="final-sub">一杯のラーメンが、誰かの挑戦の力になる。<br>その物語に、あなたも会いに来てください。</p></div>
+      <div class="rev d2 final-btns">
+        <a href="#" class="btn-line btn-insta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          Instagramを見る
+        </a>
+        <a href="#" class="btn-line btn-map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Googleマップで開く
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-brand">RAMEN FRIDAY</div>
+    <div class="f-tag">金曜日しか会えないラーメンがある。</div>
+    <div class="f-copy">© RAMEN FRIDAY — Tokyo University of Science Student Project</div>
+  </footer>
+
+</div>
+
+<!-- sticky CTA -->
+<div class="sticky" id="sticky"><a href="#access">営業日を見る</a></div>
+
+<script>
+// scroll reveal
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const it=b.parentElement, a=b.nextElementSibling, open=it.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight=null;});
+    if(!open){it.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+  });
+});
+
+// count up numbers
+const numIo=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target, target=+el.dataset.count, suffix=el.querySelector('small')?el.querySelector('small').outerHTML:'';
+    let cur=0, dur=1600, start=null;
+    const step=(t)=>{
+      if(!start)start=t;
+      const p=Math.min((t-start)/dur,1), ease=1-Math.pow(1-p,3);
+      cur=Math.floor(ease*target);
+      el.innerHTML=cur.toLocaleString()+suffix;
+      if(p<1)requestAnimationFrame(step);else el.innerHTML=target.toLocaleString()+suffix;
+    };
+    requestAnimationFrame(step);
+    numIo.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('.num-val').forEach(el=>numIo.observe(el));
+
+// sticky CTA after hero
+const hero=document.getElementById('top'), sticky=document.getElementById('sticky');
+const sIo=new IntersectionObserver((es)=>{
+  es.forEach(e=>{sticky.classList.toggle('show',!e.isIntersecting);});
+},{threshold:0});
+sIo.observe(hero);
+</script>
+</body>
+</html>
